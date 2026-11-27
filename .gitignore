@@ -6,8 +6,6 @@ npm-debug.log*
 frontend/dist/
 
 # Environment files (never commit secrets)
-.env
-.env.local
 .env.*.local
 
 # OS
@@ -15,6 +13,6 @@ frontend/dist/
 Thumbs.db
 
 # Editor
-.vscode/
 .idea/
 
+config.bat
