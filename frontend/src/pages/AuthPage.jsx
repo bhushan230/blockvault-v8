@@ -299,14 +299,18 @@ export default function AuthPage() {
         setLoginLoading(false);
         return;
       }
-      if (loginType === 'admin') {
-        const me = (await db.collection('users').doc(user.uid).get()).data();
-        if (me?.role !== 'admin') {
-          await auth.signOut();
-          setLoginStatus({ kind: 'error', text: 'This account is not an approved admin.' });
-          setLoginLoading(false);
-          return;
-        }
+      const me = (await db.collection('users').doc(user.uid).get()).data();
+      if (loginType === 'admin' && me?.role !== 'admin') {
+        await auth.signOut();
+        setLoginStatus({ kind: 'error', text: 'This account is not an approved admin.' });
+        setLoginLoading(false);
+        return;
+      }
+      if (loginType === 'user' && me?.role === 'admin') {
+        await auth.signOut();
+        setLoginStatus({ kind: 'error', text: 'Admin accounts must sign in using the Admin tab.' });
+        setLoginLoading(false);
+        return;
       }
       await minDelay;
       setLoginAttempts(0);
