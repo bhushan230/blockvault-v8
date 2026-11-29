@@ -308,7 +308,7 @@ export default function AuthPage() {
       }
       if (loginType === 'user' && me?.role === 'admin') {
         await auth.signOut();
-        setLoginStatus({ kind: 'error', text: 'Admin accounts must sign in using the Admin tab.' });
+        setLoginStatus({ kind: 'error', text: 'Sign in failed. Check your hash key.' });
         setLoginLoading(false);
         return;
       }
